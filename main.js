@@ -29,7 +29,14 @@ class Knight {
 
 function knightMoves(start, end) {
     const knight = new Knight(start)
-    return knight
+    let moves = knight.moves
+    let result = []
+    for (move of moves) {
+        let i = start[0] + move[0]
+        let j = start[1] + move[1]
+        result.push([i ,j])
+    }
+    return result
 }
 
 console.log(knightMoves([3, 3]))
