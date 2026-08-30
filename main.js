@@ -1,6 +1,6 @@
 class Knight {
     constructor(start) {
-        this.start = start
+        this.position = start
         this.moves = this.#getLegalMoves()
     }
 
@@ -13,30 +13,34 @@ class Knight {
         return moves
     }
 }
-/*class Board {
-    constructor() {
-        this.board = this.#buildBoard()
-    }
-
-    #buildBoard() {
-        let board = []
-        for (let i=0; i<8; i++) {
-            board.push(new Array(8))
-        }
-        return board
-    }
-}*/
 
 function knightMoves(start, end) {
     const knight = new Knight(start)
     let moves = knight.moves
-    let result = []
-    for (move of moves) {
-        let i = start[0] + move[0]
-        let j = start[1] + move[1]
-        result.push([i ,j])
+
+    let queue = [start]
+    let index = 0
+
+    while (index < queue.length) {
+        const current = queue[index++]
+        if (current[0] === end[0] &&
+            current[1] === end[1]) {
+                return queue
+        }
+        
+
+        for (let move of moves) {
+            const next = [
+                current[0] + move[0],
+                current[1] + move[1]
+            ]
+            if (next[0] < 0 || next[0] > 7 ||
+                next[1] < 9 || next[1] > 7) {
+                continue
+            }
+            queue.push(next)
+        }
     }
-    return result
 }
 
-console.log(knightMoves([3, 3]))
+console.log(knightMoves([3, 3], [5, 4]))
