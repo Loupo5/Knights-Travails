@@ -25,10 +25,18 @@ function knightMoves(start, end) {
         const current = queue[index++]
         if (current.position[0] === end[0] &&
             current.position[1] === end[1]) {
-                return [current.position, current.parent]
+                let parents = []
+                function pathTraversal(location) {
+                    if (location === null) {
+                        return parents
+                    }
+                    pathTraversal(location.parent)
+                    parents.push(location.position)
+                }
+                pathTraversal(current)
+                return parents
         }
         
-
         for (let move of moves) {
             const next = [
                 current.position[0] + move[0],
@@ -38,15 +46,16 @@ function knightMoves(start, end) {
                 next[1] < 0 || next[1] > 7) {
                 continue
             }
-            if (!queue.some((loc) => {
-                loc.position[0] === next[0] &&
-                loc.position[1] === next[1]
+            if (!queue.some((value) => {
+                return value.position[0] === next[0] &&
+                       value.position[1] === next[1]
             })) {
                 
-                queue.push({position: next, parent: current.position})
+                queue.push({position: next, parent: current})
             }
         }
     }
 }
 
+console.log(knightMoves([0, 0], [7, 7]))
 console.log(knightMoves([3, 3], [7, 5]))
