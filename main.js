@@ -33,7 +33,7 @@ function knightMoves(start, end) {
         if (current.position[0] === end[0] &&
             current.position[1] === end[1]) {
                 const parents = []
-                return pathTraversal(current, parents)
+                pathTraversal(current, parents)
                 return parents
         }
         
