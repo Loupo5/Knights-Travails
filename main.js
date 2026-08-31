@@ -17,7 +17,7 @@ function pathTraversal(location, arr) {
     if (location === null) {
         return arr
     }
-    pathTraversal(location.parent)
+    pathTraversal(location.parent, arr)
     arr.push(location.position)
 }
 
