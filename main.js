@@ -13,6 +13,13 @@ class Knight {
         return moves
     }
 }
+function pathTraversal(location, arr) {
+    if (location === null) {
+        return arr
+    }
+    pathTraversal(location.parent)
+    arr.push(location.position)
+}
 
 function knightMoves(start, end) {
     const knight = new Knight(start)
@@ -25,15 +32,8 @@ function knightMoves(start, end) {
         const current = queue[index++]
         if (current.position[0] === end[0] &&
             current.position[1] === end[1]) {
-                let parents = []
-                function pathTraversal(location) {
-                    if (location === null) {
-                        return parents
-                    }
-                    pathTraversal(location.parent)
-                    parents.push(location.position)
-                }
-                pathTraversal(current)
+                const parents = []
+                return pathTraversal(current, parents)
                 return parents
         }
         
